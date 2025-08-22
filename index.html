@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chúc buổi sáng cho Crush ☀️</title>
+    <meta name="description" content="Trang chúc buổi sáng siêu dễ thương viết bằng HTML/CSS/JS thuần." />
+    <style>
+        :root{
+            --bg1:#a1c4fd; /* sky top */
+            --bg2:#c2e9fb; /* sky middle */
+            --bg3:#fff6d1; /* near horizon */
+            --card:#ffffffcc;
+            --text:#1f2937;
+            --muted:#6b7280;
+            --primary:#ff7aa2;
+            --accent:#f59e0b;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", "Apple Color Emoji", "Segoe UI Emoji";
+            color:var(--text);
+            background: linear-gradient(180deg, var(--bg1), var(--bg2) 45%, var(--bg3));
+            overflow-x:hidden;
+        }
+        /* SKY DECOR */
+        .sun{
+            position:fixed; left:50%; transform:translateX(-50%);
+            bottom:-140px; width:220px; height:220px; border-radius:50%;
+            background: radial-gradient(circle at 30% 30%, #fff6b3, #ffd36e 60%, #ffb347 100%);
+            filter: blur(0.5px) saturate(110%);
+            animation: rise 5s ease-out forwards;
+            z-index:0;
+        }
+        @keyframes rise{
+            0%{ bottom:-160px; opacity:0 }
+            60%{ bottom:20vh; opacity:1 }
+            100%{ bottom:26vh; opacity:1 }
+        }
+        .cloud{ position:fixed; top:8vh; left:-20vw; width:180px; height:60px; background:#fff; border-radius:50px; filter:blur(0.2px); opacity:.9; z-index:0;}
+        .cloud:before, .cloud:after{content:""; position:absolute; background:#fff; border-radius:50%}
+        .cloud:before{ width:90px; height:90px; left:20px; top:-45px }
+        .cloud:after{ width:120px; height:120px; left:70px; top:-60px }
+        .c1{ animation: drift 40s linear infinite }
+        .c2{ top:16vh; transform:scale(1.1); opacity:.8; animation: drift 55s linear infinite 10s }
+        .c3{ top:23vh; transform:scale(.9); opacity:.7; animation: drift 65s linear infinite 3s }
+        @keyframes drift{ from{ left:-25vw } to{ left:110vw } }
+
+        /* CARD */
+        .wrap{ position:relative; z-index:1; display:grid; place-items:center; min-height:100%; padding:24px }
+        .card{
+            width:min(880px, 92vw);
+            background:var(--card);
+            backdrop-filter: blur(8px);
+            border-radius:24px;
+            padding:28px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.12);
+        }
+        header h1{ margin:0 0 8px; font-size: clamp(24px, 5vw, 40px); font-weight:800; letter-spacing:0.2px }
+        .meta{ display:flex; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:14px }
+        .wish{ margin:18px 0 8px; font-size: clamp(18px, 3.7vw, 26px); line-height:1.5 }
+        .hint{ color:var(--muted); font-size:13px }
+
+        .actions{ display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 }
+        button, .link-btn{
+            appearance:none; border:0; padding:12px 16px; border-radius:16px; cursor:pointer;
+            background:#111827; color:#fff; font-weight:600; transition: transform .05s ease, box-shadow .2s ease;
+            box-shadow: 0 6px 20px rgba(17,24,39,.25);
+        }
+        button:hover, .link-btn:hover{ transform: translateY(-2px) }
+        .ghost{ background:#fff; color:#111827; border:1px solid #e5e7eb }
+        .accent{ background:var(--accent); color:#111 }
+        .primary{ background:var(--primary) }
+
+        footer{ margin-top:16px; color:var(--muted); font-size:12px }
+
+        /* HEART RAIN */
+        .heart{ position:fixed; top:-10vh; font-size:24px; will-change: transform, opacity; pointer-events:none; z-index:2; animation: fall linear forwards }
+        @keyframes fall{ to{ transform: translateY(110vh) rotate(360deg); opacity:0 } }
+
+        /* NAME CHIP */
+        .name-chip{ display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:#111827; color:#fff; font-size:12px }
+        .name-chip button{ background:transparent; color:#fff; padding:0; border-radius:10px; box-shadow:none }
+
+        /* SMALL SCREENS */
+        @media (max-width: 420px){
+            .actions{ gap:8px }
+            button, .link-btn{ padding:10px 14px; border-radius:14px }
+        }
+    </style>
+</head>
+<body>
+<!-- Decorative sky -->
+<div class="sun" aria-hidden="true"></div>
+<div class="cloud c1" aria-hidden="true"></div>
+<div class="cloud c2" aria-hidden="true"></div>
+<div class="cloud c3" aria-hidden="true"></div>
+
+<div class="wrap">
+    <div class="card" role="region" aria-label="Thiệp chúc buổi sáng">
+        <header>
+            <h1 id="greeting">Chúc buổi sáng ☀️</h1>
+            <div class="meta">
+                <div id="dateTxt">Hôm nay</div>
+                <div>•</div>
+                <div id="clock" aria-live="polite">--:--:--</div>
+                <div>•</div>
+                <span class="name-chip">Gọi tên: <strong id="crushName">cậu</strong> <button id="changeNameBtn" title="Đổi tên">✏️</button></span>
+            </div>
+        </header>
+
+        <p id="wish" class="wish">Chúc bạn một ngày tràn đầy năng lượng! ✨</p>
+        <div class="hint">Mỗi lần mở trang sẽ có một lời chúc khác nhau. Ấn nút để rơi tim nhé!</div>
+
+        <div class="actions">
+            <button id="heartBtn" class="primary">Rơi tim ❤️</button>
+            <button id="newWishBtn" class="ghost">Đổi lời chúc 🔄</button>
+            <button id="musicBtn" class="accent">Nhạc nhẹ ♪</button>
+            <a id="mailBtn" class="link-btn" href="#" target="_blank" rel="noopener">Gửi qua Gmail ✉️</a>
+        </div>
+
+        <footer>
+            Made with 💛 & JavaScript. Tip: thêm file <code>piano.mp3</code> cùng thư mục để bật nhạc nền.
+        </footer>
+
+        <audio id="bgm" src="piano.mp3" preload="auto"></audio>
+    </div>
+</div>
+
+<script>
+    // ======== Utilities ========
+    const $ = (sel) => document.querySelector(sel);
+    const crushKey = 'crushName';
+
+    const wishes = [
+        "Chúc cậu một ngày ngập tràn năng lượng ☀️",
+        "Mong cậu luôn cười thật tươi hôm nay 🌸",
+        "Uống nước đầy đủ và ăn sáng ngon miệng nha 🥪",
+        "Đi đường bình an, mọi thứ suôn sẻ nhé 🚗",
+        "Hy vọng mọi điều tốt đẹp ghé thăm cậu hôm nay 💖",
+        "Gửi cậu một bầu trời nắng đẹp và chút yêu thương nè ☁️",
+        "Nhớ nghỉ ngơi giữa giờ để nạp năng lượng nha ⚡",
+        "Tự tin lên, cậu làm được hết mà ✨",
+        "Hôm nay sẽ là một ngày đặc biệt cho cậu đó 🌈",
+        "Chúc cậu gặp nhiều niềm vui nhỏ xíu nhưng ấm áp 🧸",
+        "Một tách cà phê và nụ cười thật tươi nhé ☕️😊",
+        "Đừng quên rằng có người đang âm thầm cổ vũ cậu 💛"
+    ];
+
+    function typeWriter(el, text, delay = 28){
+        el.textContent = '';
+        let i = 0;
+        const timer = setInterval(() => {
+            el.textContent += text.charAt(i);
+            i++;
+            if(i >= text.length) clearInterval(timer);
+        }, delay);
+    }
+
+    function formatDateNow(){
+        const now = new Date();
+        return new Intl.DateTimeFormat('vi-VN', { weekday:'long', day:'2-digit', month:'2-digit', year:'numeric' }).format(now);
+    }
+
+    function updateClock(){
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2,'0');
+        const mm = String(now.getMinutes()).padStart(2,'0');
+        const ss = String(now.getSeconds()).padStart(2,'0');
+        $('#clock').textContent = `${hh}:${mm}:${ss}`;
+    }
+
+    function timeGreeting(name){
+        const h = new Date().getHours();
+        if(h < 11) return `Chúc buổi sáng tốt lành, ${name}!`;
+        if(h < 14) return `Buổi trưa vui vẻ nha, ${name}!`;
+        if(h < 18) return `Buổi chiều rực rỡ, ${name}!`;
+        return `Tối an yên, ngủ ngon sớm nha, ${name}!`;
+    }
+
+    function pickWish(){
+        return wishes[Math.floor(Math.random() * wishes.length)];
+    }
+
+    function rainHearts(count = 24){
+        const max = Math.min(count, 60);
+        for(let i=0;i<max;i++){
+            const span = document.createElement('span');
+            span.className = 'heart';
+            span.textContent = Math.random() < .25 ? '💖' : (Math.random() < .5 ? '💗' : '❤️');
+            const size = 16 + Math.random()*22; // 16–38px
+            span.style.left = (Math.random()*100) + 'vw';
+            span.style.fontSize = size + 'px';
+            const dur = 3 + Math.random()*3; // 3–6s
+            span.style.animationDuration = dur + 's';
+            document.body.appendChild(span);
+            span.addEventListener('animationend', () => span.remove());
+        }
+    }
+
+    function updateMailLink(name, wishText){
+        const subject = `Chúc buổi sáng nè ${name} ☀️`;
+        const body = `${wishText}\n\n— Gửi từ trang web nhỏ xinh 💛`;
+        const href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        $('#mailBtn').setAttribute('href', href);
+    }
+
+    function getCrushName(){
+        return localStorage.getItem(crushKey) || 'cậu';
+    }
+    function setCrushName(n){
+        const name = (n || '').trim() || 'cậu';
+        localStorage.setItem(crushKey, name);
+        $('#crushName').textContent = name;
+        $('#greeting').textContent = timeGreeting(name);
+    }
+
+    // ======== Init ========
+    document.addEventListener('DOMContentLoaded', () => {
+        $('#dateTxt').textContent = formatDateNow();
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        const name = getCrushName();
+        $('#crushName').textContent = name;
+        $('#greeting').textContent = timeGreeting(name);
+
+        const wish = pickWish();
+        typeWriter($('#wish'), wish);
+        updateMailLink(name, wish);
+
+        // Actions
+        $('#heartBtn').addEventListener('click', () => rainHearts());
+        $('#newWishBtn').addEventListener('click', () => {
+            const w = pickWish();
+            typeWriter($('#wish'), w);
+            updateMailLink(getCrushName(), w);
+            rainHearts(12);
+        });
+
+        $('#changeNameBtn').addEventListener('click', () => {
+            const current = getCrushName();
+            const n = prompt('Gọi tên crush là gì nè?', current);
+            if(n !== null){ setCrushName(n); updateMailLink(getCrushName(), $('#wish').textContent); }
+        });
+
+        const audio = $('#bgm');
+        const musicBtn = $('#musicBtn');
+        let playing = false;
+        musicBtn.addEventListener('click', async () => {
+            try{
+                if(!playing){ await audio.play(); playing = true; musicBtn.textContent = 'Tắt nhạc ⏸'; }
+                else{ audio.pause(); playing = false; musicBtn.textContent = 'Nhạc nhẹ ♪'; }
+            }catch(err){
+                alert('Hãy tương tác (click) để bật nhạc, và chắc chắn file "piano.mp3" có trong cùng thư mục.');
+            }
+        });
+    });
+</script>
+</body>
+</html>
